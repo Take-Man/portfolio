@@ -1,0 +1,12 @@
+---
+/** 帯の頭の細い行。番号・英名・線・録画中の時刻 */
+interface Props {
+  no: string;
+  label: string;
+}
+const { no, label } = Astro.props;
+---
+
+<p class="kicker" aria-hidden="true">
+  <span>{no}</span><span>{label}</span><span class="ln"></span><span class="rec" data-tc>00:00:00:00</span>
+</p>

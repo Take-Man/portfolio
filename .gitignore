@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+# 顔の元写真は配信もコミットもしない（DESIGN.md §5.2）
+assets/face/source.*
+
+# 顔の元写真と人物のマスク（scripts/face-halftone.mjs の入力）
+references/face/
+
+# 本人から受け取った元資料（写真・PDF）は公開しない
+references/

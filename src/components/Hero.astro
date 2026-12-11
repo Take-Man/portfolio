@@ -1,0 +1,197 @@
+---
+import { hero, site } from '../data/site';
+import { emphasis } from '../lib/text';
+import { works } from '../data/works';
+import { tornRect } from '../lib/torn';
+import Piece from './Piece.astro';
+import Screen from './Screen.astro';
+
+/**
+ * 画面の周りに立つキャラクター。押すと Works のその作品が開く。
+ * 置き場所は CSS の .c-<id> が決める。
+ */
+const cast = ['cardparking', 'aircontroller', 'ariadonet', 'torquecontroller']
+  .map((id) => works.find((w) => w.id === id && w.motif.type === 'character'))
+  .filter((w) => w !== undefined);
+---
+
+<header class="hero grain" id="top" data-shards>
+  <div class="stage">
+    <div class="torn sheet" style={`--c1:${tornRect(11, 1.2)};--c2:${tornRect(12, 1.2, 1.4)}`} aria-hidden="true"></div>
+    <div class="dots disc" aria-hidden="true"></div>
+
+    <h1 class="name">
+      <span class="a">{site.nameEn.first}</span>
+      <span class="b">{site.nameEn.last}</span>
+    </h1>
+
+    <Screen class="tv" ch="CH 01 — 渦" id="tv">
+      <canvas id="flow" aria-hidden="true"></canvas>
+    </Screen>
+
+    <svg class="thread" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M44 74 C 52 70, 50 52, 62 50 S 78 64, 86 46 S 96 30, 104 34" pathLength="100" />
+    </svg>
+
+    {
+      cast.map((w) => (
+        <a class={`ch c-${w.id}`} href={`#work-${w.id}`} data-open={`work-${w.id}`} aria-label={`${w.name}（Works）`}>
+          <Piece piece={{ file: `works/${w.id}/motif`, placeholder: w.motif.placeholder, alt: w.motif.alt, treat: 'cutout' }} width={240} loading="eager" />
+        </a>
+      ))
+    }
+
+    <p class="tag" aria-hidden="true"><span>{site.place}</span><span>Portfolio — 2026</span></p>
+  </div>
+
+  <div class="foot">
+    <p class="role">{hero.lead.map((l) => <span set:html={emphasis(l)} />)}</p>
+    <p class="tate"><b>{site.nameJa}</b>　{site.pillars.join('　')}</p>
+  </div>
+</header>
+
+<script>
+  import { initFlow } from '../interactions/flow';
+  const tv = document.getElementById('tv')!;
+  initFlow(document.getElementById('flow') as HTMLCanvasElement, tv.querySelector('.glass') as HTMLElement);
+
+  // キャラクターを押したら、その作品の行を開いてから移動する
+  document.querySelectorAll<HTMLAnchorElement>('[data-open]').forEach((a) =>
+    a.addEventListener('click', () => {
+      const d = document.getElementById(a.dataset.open!) as HTMLDetailsElement | null;
+      if (d) d.open = true;
+    }),
+  );
+</script>
+
+<style>
+  .hero {
+    position: relative;
+    background-color: var(--bg);
+    padding: 72px var(--gutter) clamp(36px, 5vw, 64px);
+    overflow: hidden;
+  }
+  .stage {
+    position: relative;
+    max-width: 1400px;
+    margin: 0 auto;
+    height: clamp(540px, calc(100svh - 190px), 860px);
+  }
+
+  /* 名前：一行目は墨紺、二行目は朱の網点で塗る */
+  .name {
+    position: absolute;
+    z-index: 4;
+    left: 0;
+    top: 6%;
+    margin: 0;
+    font: 800 clamp(64px, 9.4vw, 170px)/0.84 var(--f-display);
+    letter-spacing: -0.035em;
+    pointer-events: none;
+  }
+  .name span { display: block; }
+  .name .b {
+    margin-left: 0.32em;
+    color: transparent;
+    background: radial-gradient(var(--ver) 42%, transparent 46%) 0 0 / 0.07em 0.07em;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-stroke: 2px var(--ver);
+  }
+
+  /* 画面の後ろの破いた群青の紙と、朱の網点の円 */
+  .sheet { left: 41%; top: 10%; width: 57%; height: 80%; transform: rotate(2.6deg); --fill: var(--blue); }
+  .disc {
+    position: absolute;
+    left: 31%;
+    top: 52%;
+    width: clamp(160px, 19vw, 300px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    --ds: 10px;
+    opacity: 0.85;
+    mask: radial-gradient(circle, #000 52%, transparent 71%);
+  }
+
+  .stage :global(.tv) { position: absolute; z-index: 2; left: 45%; top: 19%; width: 47%; aspect-ratio: 4 / 3; transform: rotate(-1.6deg); }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; touch-action: pan-y; }
+
+  /* アリアドネの糸：画面をまたいで右へ抜ける */
+  .thread { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  .thread path {
+    fill: none;
+    stroke: var(--ver);
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+    stroke-dasharray: 100;
+    animation: draw 2.4s 0.4s cubic-bezier(0.6, 0, 0.2, 1) both;
+  }
+  @keyframes draw { from { stroke-dashoffset: 100; } }
+
+  /* キャラクター */
+  .ch {
+    position: absolute;
+    z-index: 5;
+    display: block;
+    transform: rotate(var(--r, 0deg));
+    transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.1, 1), filter 0.2s;
+  }
+  .ch:hover, .ch:focus-visible {
+    transform: rotate(0deg) scale(1.05);
+    filter: drop-shadow(-3px 0 0 rgb(255 40 90 / 0.55)) drop-shadow(3px 0 0 rgb(40 200 255 / 0.55));
+    outline: none;
+  }
+  .c-cardparking { left: 70%; bottom: 79%; width: 14%; --r: 3deg; }
+  .c-aircontroller { left: 29%; top: 40%; width: 11%; --r: -6deg; }
+  .c-ariadonet { left: 37%; bottom: -2%; width: 13%; --r: 2deg; }
+  .c-torquecontroller { right: -1%; bottom: -3%; width: 14.5%; --r: -2deg; }
+
+  .tag {
+    position: absolute;
+    left: 0;
+    bottom: 2%;
+    margin: 0;
+    display: grid;
+    gap: 6px;
+    font: 500 12px/1 var(--f-mono);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--mute);
+  }
+
+  .foot {
+    position: relative;
+    max-width: 1400px;
+    margin: clamp(20px, 3vw, 36px) auto 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 24px 48px;
+    align-items: end;
+    border-top: 1.5px solid var(--ink);
+    padding-top: 18px;
+  }
+  .role { margin: 0; font: 500 clamp(16px, 1.5vw, 19px)/1.85 var(--f-mincho); max-width: 40em; }
+  .role span { display: block; }
+  .role span:first-child { font-weight: 700; font-size: 1.12em; }
+  .role :global(em) { font-style: normal; text-decoration: underline; text-decoration-color: var(--ver); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+  .tate { margin: 0; font: 500 15px/1.6 var(--f-mincho); letter-spacing: 0.24em; white-space: nowrap; }
+  .tate b { font-weight: 700; font-size: 1.5em; letter-spacing: 0.14em; }
+
+  /* スマートフォン：名前 → 画面 → キャラクター */
+  @media (max-width: 820px) {
+    .stage { height: auto; aspect-ratio: 3 / 4.3; }
+    .name { top: 3%; font-size: 16.4vw; }
+    .sheet { left: -3%; top: 34%; width: 106%; height: 48%; }
+    .stage :global(.tv) { left: 3%; top: 38%; width: 94%; }
+    .disc { left: 58%; top: 18%; width: 40vw; }
+    .c-cardparking { left: auto; right: 2%; bottom: auto; top: 22%; width: 30%; }
+    .c-aircontroller { left: -2%; top: auto; bottom: 0; width: 22%; }
+    .c-ariadonet { left: 22%; bottom: -1%; width: 21%; }
+    .c-torquecontroller { right: 0; bottom: -2%; width: 19%; }
+    .thread { display: none; }
+    .tag { display: none; }
+    .foot { grid-template-columns: 1fr; gap: 12px; }
+    .tate { white-space: normal; letter-spacing: 0.12em; }
+  }
+</style>

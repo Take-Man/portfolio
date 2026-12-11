@@ -1,0 +1,68 @@
+---
+import { contact, site } from '../data/site';
+import Kicker from './Kicker.astro';
+import BigWord from './BigWord.astro';
+import { tornEdge } from '../lib/torn';
+---
+
+<section data-shards class="band contact tear" id="contact" style={`--band:var(--ver);--tear:${tornEdge(61)}`}>
+  <BigWord text="@" color="rgb(14 18 64 / 0.28)" style="right:2%;bottom:-12%;font-size:clamp(220px, 42vw, 640px)" />
+  <div class="wrap">
+    <Kicker no="05" label="Contact — End of tape" />
+    <h2 class="rv">Contact</h2>
+    <ul class="cl rv">
+      {
+        contact.map((c) =>
+          c.url ? (
+            <li>
+              <a href={c.url} target={c.url.startsWith('http') ? '_blank' : undefined} rel="noopener">
+                <span class="l">{c.label}</span>
+                <span class="v">{c.value}</span>
+                <span class="ar" aria-hidden="true">↗</span>
+              </a>
+            </li>
+          ) : (
+            <li class="blank">
+              <span class="r">
+                <span class="l">{c.label}</span>
+                <span class="v">{c.value}</span>
+                <span />
+              </span>
+            </li>
+          ),
+        )
+      }
+    </ul>
+    <footer><span>{site.copyright}</span><span>{site.nameJa}</span></footer>
+  </div>
+</section>
+
+<style>
+  .contact :global(.rec::before) { color: var(--navy); }
+  .contact { background: var(--ver); color: var(--navy); overflow-x: clip; }
+  .contact > .wrap { position: relative; z-index: 1; }
+  h2 { font-size: clamp(52px, 11vw, 150px); line-height: 0.9; margin: 0 0 0.3em; letter-spacing: -0.03em; }
+  .cl { list-style: none; margin: 0; padding: 0; border-top: 1.5px solid var(--navy); }
+  .cl li { border-bottom: 1.5px solid var(--navy); }
+  a, .r {
+    display: grid;
+    grid-template-columns: 8em minmax(0, 1fr) auto;
+    gap: 16px;
+    align-items: baseline;
+    padding: 20px 4px;
+    text-decoration: none;
+    min-height: 44px;
+  }
+  a:hover .v, a:focus-visible .v { text-decoration: underline; text-underline-offset: 6px; }
+  a:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+  .l { font: 700 14px var(--f-display); }
+  .v { font: 700 clamp(20px, 3vw, 34px)/1.2 var(--f-display); overflow-wrap: anywhere; }
+  .ar { font: 800 22px var(--f-display); transition: transform 0.3s; }
+  a:hover .ar { transform: translate(4px, -4px); }
+  .blank .v { opacity: 0.55; font-weight: 500; }
+  footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: 56px; font-size: 13px; }
+  @media (max-width: 520px) {
+    a, .r { grid-template-columns: 1fr auto; }
+    .l { grid-column: 1/-1; }
+  }
+</style>

@@ -1,0 +1,53 @@
+---
+const items = [
+  ['about', 'About'],
+  ['art', 'Art'],
+  ['works', 'Works'],
+  ['people', 'People'],
+  ['contact', 'Contact'],
+];
+---
+
+<nav class="top" aria-label="サイト内">
+  <a class="mk" href="#top">T.U</a>
+  <ul>
+    {items.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}
+  </ul>
+</nav>
+
+<style>
+  nav {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 14px var(--gutter);
+    color: #fff;
+    mix-blend-mode: difference;
+  }
+  .mk { font: 800 18px var(--f-display); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0 clamp(12px, 2.6vw, 30px);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  ul a {
+    font: 700 14px var(--f-display);
+    text-decoration: none;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  ul a:hover { text-decoration: underline; text-underline-offset: 5px; }
+  @media (max-width: 520px) {
+    ul a { font-size: 13px; }
+    li:first-child { display: none; }
+  }
+</style>

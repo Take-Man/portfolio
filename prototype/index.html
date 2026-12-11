@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Takeru Uno — Portfolio</title>
+<meta name="claude:search" content="個人のポートフォリオサイト。深い群青の画面に無数の糸のような粒子が流れ、なぞると周囲を巻き込む渦が生まれる生成的なヒーローを持つ。芸術・開発・対人の三つの柱で構成し、なぞると鳴る5本の弦、作品を糸で結んだ星座、人をつなぐ点のネットワークで各章を表す。メディアアート風のポートフォリオ、個人サイト。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 静かで鋭い。言葉は少なく、画面が語る
+   IDEA: アリアドネの糸 — 一本の糸が芸術・開発・対人の三つの柱をたどる
+   PICTURE: 巻き込む渦の糸（ヒーロー）、鳴る弦（芸術）、糸の星座（開発）、つながる点（対人）
+   COLOUR and TYPE: 群青 / 生成り / 朱 / 墨紺。Syne 800 + Zen Old Mincho 縦組み + Zen Kaku Gothic New
+   LAYOUT: 全幅の帯。ヒーロー → 経歴 → Art → Works → People → 連絡先 */
+:root{color-scheme:light dark;--bg:light-dark(#f3efe4,#0c0e22);--ink:light-dark(#0e1240,#ece7da);--mute:light-dark(#50557e,#9c9cba);--line:light-dark(#0e124026,#ece7da26);--blue:light-dark(#1d2ad8,#1520a0);--deep:light-dark(#0e1240,#06071a);--onb:#f3efe4;--ver:#ff5a2a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h2{font:800 clamp(36px,6vw,52px)/1.05 Syne,sans-serif;margin:0 0 .5em;text-wrap:balance}
+h2 small{display:block;font:500 15px/1.6 "Zen Old Mincho",serif;letter-spacing:.2em;margin-top:10px;opacity:.75}
+.band{padding:clamp(56px,8vw,120px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.1,1)}.rv.in{opacity:1;transform:none}
+.lead{font:500 clamp(18px,1.9vw,22px)/1.85 "Zen Old Mincho",serif;margin:0;max-width:34em}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+nav.top{position:fixed;inset:0 0 auto 0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px max(5vw,16px);color:#fff;mix-blend-mode:difference}
+nav.top .mk{font:800 18px Syne,sans-serif;text-decoration:none}
+nav.top ul{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:0 clamp(12px,2.6vw,30px);list-style:none;margin:0;padding:0}
+nav.top ul a{font:700 14px Syne,sans-serif;text-decoration:none;padding:12px 0;display:inline-block}
+nav.top ul a:hover{text-decoration:underline;text-underline-offset:5px}
+@media(max-width:520px){nav.top ul a{font-size:13px}nav.top ul li:first-child{display:none}}
+.hero{position:relative;min-height:max(100svh,560px);background:var(--blue);color:var(--onb);overflow:hidden;display:grid;align-content:end;padding:clamp(80px,10vw,120px) max(5vw,16px) clamp(28px,4vw,48px)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;touch-action:pan-y}
+.hero .in{position:relative;pointer-events:none;max-width:1240px;width:100%;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.name{font:800 clamp(60px,13vw,196px)/.86 Syne,sans-serif;margin:0;letter-spacing:-.03em}
+.name span{display:block}.name .u{color:transparent;-webkit-text-stroke:1.5px var(--onb)}
+.role{margin:22px 0 0;font-size:clamp(15px,1.4vw,17px);max-width:34em;opacity:.92}
+.tate{writing-mode:vertical-rl;font:500 clamp(15px,1.6vw,19px)/1.9 "Zen Old Mincho",serif;letter-spacing:.28em;border-right:1px solid #f3efe466;padding-right:12px;white-space:nowrap;margin:0}
+.tate b{font-weight:700;font-size:1.9em;letter-spacing:.18em}
+.hint{position:relative;max-width:1240px;width:100%;margin:28px auto 0;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;opacity:.75;pointer-events:none}
+.hint i{font-style:normal;color:var(--ver)}
+@media(max-width:600px){.hero .in{grid-template-columns:1fr}.tate{writing-mode:horizontal-tb;border:0;border-top:1px solid #f3efe466;padding:12px 0 0;letter-spacing:.12em}.tate b{font-size:1.4em}}
+</style>
+<nav class="top" aria-label="サイト内">
+  <a class="mk" href="#top">T.U</a>
+  <ul><li><a href="#about">About</a></li><li><a href="#art">Art</a></li><li><a href="#works">Works</a></li><li><a href="#people">People</a></li><li><a href="#contact">Contact</a></li></ul>
+</nav>
+<header class="hero" id="top">
+  <canvas id="flow" aria-hidden="true"></canvas>
+  <div class="in">
+    <div>
+      <h1 class="name"><span>Takeru</span><span class="u">Uno</span></h1>
+      <p class="role">東京大学 工学部。芸術・開発・対人の三つを軸に、音を鳴らし、ものを作り、人と向き合う。</p>
+    </div>
+    <p class="tate"><b>宇野 豪</b>　芸術　開発　対人</p>
+  </div>
+  <div class="hint"><span>Tokyo, Japan</span><span>なぞると渦が周りを巻き込み、<i>クリック</i>で波紋が広がる</span></div>
+</header>
+
+<style>
+.about .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px)}
+.pil{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 0;padding:0;list-style:none}
+.pil a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:1.5px solid var(--ink);border-radius:99px;font:700 15px Syne,"Zen Kaku Gothic New",sans-serif;text-decoration:none;transition:background .3s,color .3s}
+.pil a:hover,.pil a:focus-visible{background:var(--ink);color:var(--bg);outline:none}
+.tl{list-style:none;margin:0;padding:0;border-left:1px solid var(--line)}
+.tl li{position:relative;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:16px;padding:0 0 26px 24px}
+.tl li::before{content:"";position:absolute;left:-5px;top:.62em;width:9px;height:9px;border-radius:50%;background:var(--bg);border:1.5px solid var(--ink)}
+.tl li.now::before{background:var(--ver);border-color:var(--ver);box-shadow:0 0 0 5px #ff5a2a30}
+.tl time{font:700 14px/1.9 Syne,"Zen Kaku Gothic New",sans-serif;color:var(--mute);white-space:nowrap}
+.tl h3{margin:0;font-size:17px;font-weight:700;line-height:1.6}
+.tl p{margin:2px 0 0;color:var(--mute);font-size:15px}
+@media(max-width:820px){.about .wrap{grid-template-columns:1fr}}
+@media(max-width:480px){.tl li{grid-template-columns:1fr;gap:0}}
+</style>
+<section class="band about" id="about">
+  <div class="wrap">
+    <div class="rv">
+      <h2>About</h2>
+      <p class="lead">4歳でピアノを始め、同じころロボコンに挑み、小学生のころは千葉工業大学の研究室で C/C++ に触れた。以来、鳴らすこと、作ること、人と向き合うことの三つを続けている。</p>
+      <ul class="pil"><li><a href="#art">芸術 — Art</a></li><li><a href="#works">開発 — Works</a></li><li><a href="#people">対人 — People</a></li></ul>
+    </div>
+    <ol class="tl rv" id="tl"></ol>
+  </div>
+</section>
+
+<style>
+.art{background:var(--deep);color:var(--onb)}
+.art .head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,80px);align-items:end}
+.strings{position:relative;height:clamp(220px,28vw,320px);margin:clamp(28px,4vw,48px) calc(-1*max(5vw,16px));cursor:crosshair;touch-action:pan-y}
+.strings canvas{position:absolute;inset:0;width:100%;height:100%}
+.sbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:13px;opacity:.85}
+.snd{font:700 14px Syne,"Zen Kaku Gothic New",sans-serif;color:var(--onb);background:transparent;border:1.5px solid #f3efe488;border-radius:99px;min-height:44px;padding:0 18px;cursor:pointer}
+.snd[aria-pressed=true]{background:var(--ver);border-color:var(--ver);color:#0e1240}
+.snd:focus-visible{outline:2px solid var(--ver);outline-offset:3px}
+.ag{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 36px;margin-top:clamp(36px,5vw,64px)}
+.ag h3{font:800 22px Syne,sans-serif;margin:0 0 4px}
+.ag .s{font-size:13px;color:var(--ver);margin:0 0 10px}
+.ag p{margin:0;font-size:15px;opacity:.88}
+.ag>div{border-top:1px solid #f3efe433;padding-top:16px}
+@media(max-width:980px){.ag{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){.art .head{grid-template-columns:1fr}}
+@media(max-width:520px){.ag{grid-template-columns:1fr}}
+</style>
+<section class="band art" id="art">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>Art<small>芸術</small></h2>
+      <p class="lead">音楽が軸。ピアノから始まり、いまはバンドでベースを弾き、曲を作る。音や光や空間がどう感覚に届くのかという関心から、メディアアートと空間表現にも手を伸ばしている。</p>
+    </div>
+  </div>
+  <div class="strings" id="strw"><canvas id="str" aria-label="なぞると鳴る5本の弦"></canvas></div>
+  <div class="wrap">
+    <div class="sbar"><span>5弦ベースの弦。なぞると震え、音をオンにすると鳴る。</span><button class="snd" id="snd" type="button" aria-pressed="false">音を出す</button></div>
+    <div class="ag rv" id="ag"></div>
+  </div>
+</section>
+
+<style>
+.works{background:var(--blue);color:var(--onb)}
+.works .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(28px,5vw,72px);align-items:start}
+@media(max-width:860px){.works .wrap{gap:0}}
+.works .sub{margin:-6px 0 28px;opacity:.8;font-size:15px}
+.wl{border-top:1px solid #f3efe433}
+.wl details{border-bottom:1px solid #f3efe433;transition:background .3s}
+.wl details.on,.wl details[open]{background:#ffffff0d}
+.wl summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto 28px;gap:16px;align-items:baseline;padding:18px 8px;min-height:44px}
+.wl summary::-webkit-details-marker{display:none}
+.wl summary:focus-visible{outline:2px solid var(--ver);outline-offset:-2px}
+.wl .t{font:700 clamp(20px,2.4vw,28px)/1.25 Syne,"Zen Kaku Gothic New",sans-serif;transition:color .3s,transform .4s cubic-bezier(.2,.7,.1,1)}
+.wl details.on .t{color:var(--ver);transform:translateX(6px)}
+.wl .k{font-size:13px;opacity:.75;white-space:nowrap}
+.wl .pl{width:16px;height:16px;position:relative;justify-self:end}
+.wl .pl::before,.wl .pl::after{content:"";position:absolute;left:0;top:7px;width:16px;height:1.5px;background:currentColor;transition:transform .35s}
+.wl .pl::after{transform:rotate(90deg)}.wl details[open] .pl::after{transform:rotate(0)}
+.wl .bd{padding:0 8px 22px;max-width:62ch}
+.wl .bd p{margin:0 0 12px;font-size:15.5px;opacity:.92}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.tags li{font-size:12.5px;border:1px solid #f3efe455;border-radius:99px;padding:2px 10px}
+.lks{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:10px}
+.lks a{font:700 14px Syne,sans-serif;color:var(--ver);text-underline-offset:4px;padding:8px 0}
+.cst{position:sticky;top:88px;margin:0}
+.cst .fig{position:relative;aspect-ratio:1/1.05;min-height:300px}
+.cst canvas{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+.cst figcaption{font-size:13px;opacity:.7;margin-top:10px}
+.skl{margin-top:48px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 32px}
+.skl h3{font:700 14px Syne,sans-serif;margin:0 0 4px;opacity:.75}
+.skl p{margin:0;font-size:15px;line-height:1.8}
+@media(max-width:860px){.works .wrap{grid-template-columns:1fr}.works .wrap>div{display:contents}.works h2{order:1}.works .sub{order:2}.cst{position:relative;top:0;order:3;margin-bottom:8px}.wl{order:4}.skl{order:5}.cst .fig{aspect-ratio:auto;height:min(72vw,360px);min-height:0}}
+@media(max-width:480px){.wl summary{grid-template-columns:minmax(0,1fr) 20px}.wl .k{display:none}.skl{grid-template-columns:1fr}}
+</style>
+<section class="band works" id="works">
+  <div class="wrap">
+    <div>
+      <h2 class="rv">Works<small>開発</small></h2>
+      <p class="sub rv">作ったもの、作っているもの。開いて詳細を見る。</p>
+      <div class="wl rv" id="wl"></div>
+      <div class="skl rv" id="skl"></div>
+    </div>
+    <figure class="cst rv">
+      <div class="fig"><canvas id="cst" aria-label="作品を糸で結んだ星座図"></canvas></div>
+      <figcaption>作品を一本の糸で結んだ星座。点に触れると該当の作品が開く。</figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+.people .head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,80px);align-items:end}
+.net{position:relative;height:clamp(200px,24vw,280px);margin:clamp(24px,4vw,40px) calc(-1*max(5vw,16px));touch-action:pan-y}
+.net canvas{position:absolute;inset:0;width:100%;height:100%}
+.pc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,72px)}
+.pc h3{font:700 15px Syne,"Zen Kaku Gothic New",sans-serif;margin:0 0 6px;padding-bottom:10px;border-bottom:1.5px solid var(--ink)}
+.pl2{list-style:none;margin:0;padding:0}
+.pl2 li{padding:16px 0;border-bottom:1px solid var(--line)}
+.pl2 b{display:block;font-size:17px;line-height:1.5}
+.pl2 .w{font-size:13px;color:var(--mute)}
+.pl2 p{margin:6px 0 0;font-size:15px;color:var(--mute)}
+.pl2 em{font-style:normal;color:var(--ink);font-weight:700;background:linear-gradient(transparent 62%,#ff5a2a55 0)}
+@media(max-width:820px){.people .head,.pc{grid-template-columns:1fr}}
+</style>
+<section class="band people" id="people">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>People<small>対人</small></h2>
+      <p class="lead">中高では、引き継ぎの乏しい委員会や生徒会を立て直し、次の代へ渡した。大学では教える側に回り、集団授業、個別指導、IT 教育で人と向き合っている。</p>
+    </div>
+  </div>
+  <div class="net"><canvas id="net" aria-hidden="true"></canvas></div>
+  <div class="wrap pc rv" id="pc"></div>
+</section>
+
+<style>
+.contact{background:var(--ver);color:#0e1240}
+.contact h2{font-size:clamp(52px,11vw,150px);line-height:.9;margin:0 0 .3em;letter-spacing:-.03em}
+.cl{list-style:none;margin:0;padding:0;border-top:1.5px solid #0e1240}
+.cl li{border-bottom:1.5px solid #0e1240}
+.cl a,.cl .r{display:grid;grid-template-columns:8em minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:20px 4px;text-decoration:none;min-height:44px}
+.cl a:hover .v,.cl a:focus-visible .v{text-decoration:underline;text-underline-offset:6px}
+.cl a:focus-visible{outline:2px solid #0e1240;outline-offset:2px}
+.cl .l{font:700 14px Syne,sans-serif}
+.cl .v{font:700 clamp(20px,3vw,34px)/1.2 Syne,sans-serif;overflow-wrap:anywhere}
+.cl .ar{font:800 22px Syne,sans-serif;transition:transform .3s}.cl a:hover .ar{transform:translate(4px,-4px)}
+.cl .blank .v{opacity:.55;font-weight:500}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:56px;font-size:13px}
+@media(max-width:520px){.cl a,.cl .r{grid-template-columns:1fr auto}.cl .l{grid-column:1/-1}}
+</style>
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <h2 class="rv">Contact</h2>
+    <ul class="cl rv">
+      <li><a href="https://github.com/Take-Man" target="_blank" rel="noopener"><span class="l">GitHub</span><span class="v">github.com/Take-Man</span><span class="ar" aria-hidden="true">↗</span></a></li>
+      <li class="blank"><span class="r"><span class="l">E-mail</span><span class="v">メールアドレスを記入</span><span></span></span></li>
+    </ul>
+    <footer><span>© 2026 Takeru Uno</span><span>宇野 豪</span></footer>
+  </div>
+</section>
+
+<script>
+{
+const TL=[
+  {t:'4歳',h:'ピアノを始める',p:'市のジュニアコンクールで小学1・2年と2年連続金賞'},
+  {t:'幼少期',h:'ロボコンに挑戦',p:'小学生のころは千葉工業大学の研究室に通い、C/C++ に触れる'},
+  {t:'中学・高校',h:'開成中学校・高等学校',p:'旅行委員会委員長、生徒会外務局長。ゲームと Web サイトを作り続ける'},
+  {t:'在学中',h:'東京大学 工学部',p:'統計、数値解析、線形代数、情報処理を履修',now:1},
+  {t:'講師',h:'臨海セミナー — 大学受験塾講師',p:'集団授業を担当'},
+  {t:'個人契約',h:'家庭教師',p:'のべ4名。集客から指導計画、進捗管理まで自分で設計'},
+  {t:'2025.07 —',h:'Life is Tech — IT Mentor & DX Trainer',p:'350名以上にアプリ開発と DB 設計を指導',now:1},
+  {t:'2026.02 —',h:'松尾研究所 — AI Consultant & Engineer',p:'独自のナレッジランキングで15人チームの開発速度を2倍に',now:1},
+  {t:'2026.07 —',h:'エクサウィザーズ — 長期インターン',p:'新規事業案をゼロから提案',now:1}
+];
+const ART=[
+  {h:'Piano',s:'4歳から',p:'4歳で始め、市のジュニアコンクールで小学1・2年と2年連続の金賞。'},
+  {h:'Bass',s:'いまのメイン',p:'バンドで5弦ベースを担当。Life is Tech のキャンプではバンド企画のベーシストも務めた。'},
+  {h:'Composition',s:'作曲',p:'曲を作る。Life is Tech では DTM コースのメンターとして、中高生の制作にも付き添う。'},
+  {h:'Media / Art',s:'関心',p:'TouchDesigner・GLSL・p5.js でのクリエイティブコーディング。空中像と空間音響（VBAP）を統合する研究提案。技術と感覚体験が交わるところ。'}
+];
+const W=[
+  {n:'AriadoNet',k:'Browser / Knowledge Graph',p:['インターネットをナレッジグラフとして可視化し、ネットサーフィンを没入する「潜行」に変えるブラウザ。名前はアリアドネの糸から。','Wiki 版「Into the Deep」を深海モチーフで制作。YouTube 版「Among the Stars」、Discog 版、汎用版「Across the Web」を計画中。'],g:['Knowledge Graph','Visualization','Browser']},
+  {n:'AirController',k:'macOS App / Computer Vision',p:['Web カメラに映る手のジェスチャーで macOS を操作するアプリ。カーソル移動、ピンチでのクリックとドラッグ、ピースでのスクロールや戻る・進む、ズーム、デスクトップの移動まで。','MediaPipe の手の推論と One Euro Filter、フレーム時刻だけで動く状態機械。校正、設定画面、チュートリアルを備え、Developer ID の署名と Apple の公証を通した .dmg で配布。'],g:['Python','MediaPipe','AVFoundation','CGEvent','WKWebView'],l:[['GitHub','https://github.com/Take-Man/AirController']]},
+  {n:'CardParking',k:'Web Platform',p:['オンラインで、対面と同じ感覚でトランプに触れて遊べる「卓」。ルールを強制せず、カードの移動・めくり・シャッフル・配りと、人ごとの見え方だけを扱う。','ゲームは宣言的な設定データとして作成・公開でき、自作のゲーム「GASP」も遊べる。卓ごとに 1 つの Durable Object が操作を到着順に裁定し、イベント列で状態を残す。'],g:['TypeScript','React','Cloudflare Workers','Durable Objects','WebSocket'],l:[['遊ぶ','https://cardparking.take-man.workers.dev'],['GitHub','https://github.com/Take-Man/cardparking']]},
+  {n:'Voxlog',k:'iOS App',p:['ローカルファーストの音声メモアプリ。Whisper による文字起こし、録音時の天気の記録、4 状態の同期とバッチアップロード。'],g:['Swift','Whisper','Open-Meteo','Supabase']},
+  {n:'Knowledge Ranking',k:'Algorithm / 松尾研究所',p:['PageRank を着想源に、文書の新しさ・閲覧数・時間減衰したコメント活動を重み付けして統合する優先度付け。','15 人チームの開発速度が 1.5 → 3.0 stories/sprint に。'],g:['Ranking','Python','Workflow']},
+  {n:'SwampBaby',k:'Concept',p:['脳の仕組みを手がかりに、自分に似た考え方をする対話の存在を「育てる」構想。再帰的な振り返りと、半減期をもつ記憶のライフサイクルで、具体が抽象へ統合されていく仕組みを考えている。'],g:['Cognitive Architecture','LLM','Memory']}
+];
+const SK=[
+  ['Languages','Python / C, C++ / Rust / Swift / TypeScript / SQL'],
+  ['AI / ML','PyTorch / LangChain / GraphRAG / HippoRAG / Neo4j'],
+  ['Web / Infra','FastAPI / React / Vue / Cloudflare / Docker / AWS'],
+  ['Hardware','Arduino / XIAO / 3D プリント']
+];
+const PP=[
+  {h:'組織をつくる',i:[
+    {b:'旅行委員会 委員長',w:'開成中学校・高等学校',p:'行き先の決定から旅行会社との折衝まで生徒が担う体制で、<em>6年間</em>委員長を務めた。事後アンケートの数値を上げる施策と求心力づくり。'},
+    {b:'生徒会 外務局長',w:'中学生徒会／高校 中央執行委員会',p:'他校との折衝の窓口。形骸化していた中学生徒会懇談会と首都圏高校生徒会連盟を、参加校と会則から<em>再建</em>した。'},
+    {b:'文化祭準備委員会 中後夜祭係チーフ',w:'開成中学校・高等学校',p:'ステージ企画の責任者。校舎建て替えとコロナの年に、ステージ設計と照明・音響チームの指揮を担った。'}]},
+  {h:'教える',i:[
+    {b:'臨海セミナー',w:'大学受験塾講師',p:'集団授業で大学受験生を指導。'},
+    {b:'家庭教師',w:'個人契約',p:'<em>のべ4名</em>を担当。自分で生徒を集め、指導計画と進捗の管理まで一人で設計した。'},
+    {b:'Life is Tech',w:'IT Mentor & DX Trainer — 2025.07 —',p:'学生・社会人あわせて<em>350名以上</em>を指導。講師評価はメンター50名中3位、経営層向け DX 研修の満足度は 4.5/5.0。キャンプでは班を持ち、一人ひとりと対話する。'}]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+$('tl').innerHTML=TL.map(x=>`<li class="${x.now?'now':''}"><time>${esc(x.t)}</time><div><h3>${esc(x.h)}</h3><p>${esc(x.p)}</p></div></li>`).join('');
+$('ag').innerHTML=ART.map(a=>`<div><h3>${esc(a.h)}</h3><p class="s">${esc(a.s)}</p><p>${esc(a.p)}</p></div>`).join('');
+const wl=$('wl');
+wl.innerHTML=W.map((w,i)=>`<details id="w${i}" data-i="${i}"><summary><span class="t">${esc(w.n)}</span><span class="k">${esc(w.k)}</span><span class="pl" aria-hidden="true"></span></summary><div class="bd">${w.p.map(p=>`<p>${esc(p)}</p>`).join('')}<ul class="tags">${w.g.map(g=>`<li>${esc(g)}</li>`).join('')}</ul>${w.l?`<div class="lks">${w.l.map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join('')}</div>`:''}</div></details>`).join('');
+$('skl').innerHTML=SK.map(s=>`<div><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></div>`).join('');
+/* PP の p は固定の自作テキストのため <em> を許す */
+$('pc').innerHTML=PP.map(c=>`<div><h3>${esc(c.h)}</h3><ul class="pl2">${c.i.map(x=>`<li><b>${esc(x.b)}</b><span class="w">${esc(x.w)}</span><p>${x.p}</p></li>`).join('')}</ul></div>`).join('');
+
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+/* 共通：画面内のときだけ回すループ */
+function loop(el,step){let vis=false;new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(el);if(RM)return;const f=()=>{if(vis&&!document.hidden)step();requestAnimationFrame(f)};requestAnimationFrame(f)}
+function fit(c,max){const r=Math.min(devicePixelRatio||1,max),w=c.clientWidth,h=c.clientHeight;c.width=w*r;c.height=h*r;c.getContext('2d').setTransform(r,0,0,r,0,0);return[w,h]}
+
+/* ---------- hero: 巻き込む渦 ---------- */
+const fc=$('flow'),fx=fc.getContext('2d');
+let fw=0,fh=0,P=[],t=0,shock=[];
+const vx0={x:-9999,y:-9999,tx:-9999,ty:-9999,s:0,on:false,dir:1};
+function fsize(){[fw,fh]=fit(fc,1.5);const n=Math.min(2600,Math.round(fw*fh/480));P=Array.from({length:n},spawn);fx.clearRect(0,0,fw,fh)}
+function spawn(){return{x:Math.random()*fw,y:Math.random()*fh,a:0,l:90+Math.random()*240,r:Math.random()<.07}}
+function field(x,y){return Math.sin(x*.0021+t*.31)*1.7+Math.cos(y*.0026-t*.23)*1.5+Math.sin((x+y)*.0011+t*.17)*1.3+Math.cos((x-y)*.0017-t*.11)}
+function fstep(){
+  t+=.004;
+  const v=vx0;v.x+=(v.tx-v.x)*.12;v.y+=(v.ty-v.y)*.12;v.s*=v.on?.985:.95;
+  fx.globalCompositeOperation='destination-out';fx.fillStyle='rgba(0,0,0,.07)';fx.fillRect(0,0,fw,fh);
+  fx.globalCompositeOperation='source-over';fx.lineWidth=.9;
+  shock=shock.filter(s=>(s.r+=9)<s.m);
+  const R=Math.max(160,Math.min(fw,fh)*.42),W1=[],R1=[];
+  for(const p of P){
+    const a=field(p.x,p.y);let ux=Math.cos(a)*1.2,uy=Math.sin(a)*1.2;
+    if(v.s>.02){const dx=p.x-v.x,dy=p.y-v.y,d=Math.hypot(dx,dy)+1;
+      if(d<R){const f=(1-d/R)**1.4*v.s,sw=Math.min(9,260/(d+30))*f*v.dir;
+        ux=ux*(1-f*.8)+(-dy/d)*sw*4-dx/d*f*2.2;uy=uy*(1-f*.8)+(dx/d)*sw*4-dy/d*f*2.2;
+        if(d<10){p.a=p.l}}}
+    for(const s of shock){const sx=p.x-s.x,sy=p.y-s.y,d=Math.hypot(sx,sy)||1,g=Math.abs(d-s.r);if(g<40){const k=(1-g/40)*(1-s.r/s.m)*9;ux+=sx/d*k;uy+=sy/d*k}}
+    const ox=p.x,oy=p.y;p.x+=ux;p.y+=uy;p.a++;
+    (p.r?R1:W1).push(ox,oy,p.x,p.y);
+    if(p.a>p.l||p.x<-10||p.x>fw+10||p.y<-10||p.y>fh+10)Object.assign(p,spawn());
+  }
+  const st=(arr,c)=>{fx.strokeStyle=c;fx.beginPath();for(let i=0;i<arr.length;i+=4){fx.moveTo(arr[i],arr[i+1]);fx.lineTo(arr[i+2],arr[i+3])}fx.stroke()};
+  st(W1,'rgba(243,239,228,.42)');st(R1,'rgba(255,90,42,.9)');
+}
+new ResizeObserver(()=>{fsize();if(RM)for(let i=0;i<90;i++)fstep()}).observe(fc);
+loop(fc,fstep);
+const hero=$('top');let last=null;
+hero.addEventListener('pointermove',e=>{const r=fc.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+  if(last){const mx=x-last.x,my=y-last.y,sp=Math.hypot(mx,my);
+    if(vx0.s<.05){vx0.x=x;vx0.y=y}
+    const cr=(x-vx0.x)*my-(y-vx0.y)*mx;if(Math.abs(cr)>40)vx0.dir=cr>0?1:-1;
+    vx0.s=Math.min(1.6,vx0.s+sp*.006)}
+  last={x,y};vx0.tx=x;vx0.ty=y;vx0.on=true});
+hero.addEventListener('pointerleave',()=>{vx0.on=false;last=null});
+hero.addEventListener('pointerdown',e=>{const r=fc.getBoundingClientRect();shock.push({x:e.clientX-r.left,y:e.clientY-r.top,r:0,m:Math.max(fw,fh)*.6});if(RM)for(let i=0;i<40;i++)fstep()});
+
+/* ---------- art: 鳴る弦 ---------- */
+const sc=$('str'),sx=sc.getContext('2d'),sw=$('strw');
+const SN=[['G',98],['D',73.42],['A',55],['E',41.2],['B',30.87]];
+let S=[],swd=0,sht=0,ac=null,sndOn=false,pv=null,stt=0;
+function ssize(){[swd,sht]=fit(sc,2);S=SN.map(([n,f],i)=>({n,f,y:sht*(.18+i*.16),A:0,p:.5,ph:0,w:.18+i*.02,c:0}));if(RM)sdraw()}
+function sdraw(){
+  stt++;sx.clearRect(0,0,swd,sht);
+  sx.font='700 12px Syne, sans-serif';sx.textBaseline='middle';
+  S.forEach((s,i)=>{const th=1+i*.55,px=s.p*swd;
+    sx.fillStyle=s.A>1?'#ff5a2a':'rgba(243,239,228,.6)';sx.fillText(s.n,max(16,swd*.05)-18,s.y);
+    sx.strokeStyle=s.A>1?`rgba(255,${Math.round(240-s.c*150)},${Math.round(228-s.c*190)},.95)`:'rgba(243,239,228,.7)';sx.lineWidth=th;sx.beginPath();
+    const x0=max(16,swd*.05),x1=swd-x0;
+    for(let x=x0;x<=x1;x+=4){const u=(x-x0)/(x1-x0),q=(px-x0)/(x1-x0),sh=u<q?u/q:(1-u)/(1-q),y=s.y+s.A*Math.cos(s.ph)*sh+s.A*.25*Math.sin(s.ph*2.7)*Math.sin(u*Math.PI*2);x===x0?sx.moveTo(x,y):sx.lineTo(x,y)}
+    sx.stroke();s.ph+=s.w*2.2;s.A*=.955;s.c*=.96});
+}
+function max(a,b){return a>b?a:b}
+function pluck(s,x,amp){s.p=Math.min(.92,Math.max(.08,x/swd));s.A=Math.min(26,6+amp);s.c=1;s.ph=0;if(RM)sdraw();
+  if(sndOn&&ac){const o=ac.createOscillator(),o2=ac.createOscillator(),g=ac.createGain(),lp=ac.createBiquadFilter(),n=ac.currentTime;
+    o.type='sawtooth';o2.type='triangle';o.frequency.value=s.f*2;o2.frequency.value=s.f*4;lp.type='lowpass';lp.frequency.setValueAtTime(2200,n);lp.frequency.exponentialRampToValueAtTime(260,n+1.2);
+    g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(Math.min(.22,.07+amp*.006),n+.008);g.gain.exponentialRampToValueAtTime(.0001,n+2.4);
+    o.connect(lp);o2.connect(lp);lp.connect(g);g.connect(ac.destination);o.start(n);o2.start(n);o.stop(n+2.5);o2.stop(n+2.5)}}
+new ResizeObserver(ssize).observe(sc);loop(sw,sdraw);
+sw.addEventListener('pointermove',e=>{const r=sc.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+  if(pv){S.forEach(s=>{if((pv.y-s.y)*(y-s.y)<0)pluck(s,x,Math.abs(y-pv.y)*.5)})}pv={x,y}});
+sw.addEventListener('pointerleave',()=>{pv=null});
+sw.addEventListener('pointerdown',e=>{const r=sc.getBoundingClientRect(),y=e.clientY-r.top;let b=S[0],bd=1e9;S.forEach(s=>{const d=Math.abs(s.y-y);if(d<bd){bd=d;b=s}});pluck(b,e.clientX-r.left,12)});
+$('snd').addEventListener('click',async e=>{sndOn=!sndOn;e.currentTarget.setAttribute('aria-pressed',sndOn);e.currentTarget.textContent=sndOn?'音を止める':'音を出す';
+  if(sndOn){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();await ac.resume();pluck(S[2],swd/2,10)}catch(err){sndOn=false;e.currentTarget.setAttribute('aria-pressed','false');e.currentTarget.textContent='この環境では音を出せない'}}});
+
+/* ---------- works: 糸の星座 ---------- */
+const cc=$('cst'),cx=cc.getContext('2d');
+const NP=[[.5,.12],[.18,.28],[.8,.32],[.42,.5],[.16,.74],[.72,.72]].slice(0,W.length);
+let cw=0,ch=0,path=[],act=-1,hov=-1,ct=0,stars=[];
+function csize(){[cw,ch]=fit(cc,2);const pts=NP.map(([x,y])=>[x*cw,y*ch]);path=[];
+  for(let i=0;i<pts.length-1;i++){const p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2;
+    for(let s=0;s<1;s+=.04){const s2=s*s,s3=s2*s;path.push([0,1].map(k=>.5*(2*p1[k]+(-p0[k]+p2[k])*s+(2*p0[k]-5*p1[k]+4*p2[k]-p3[k])*s2+(-p0[k]+3*p1[k]-3*p2[k]+p3[k])*s3)))}}
+  path.push(pts[pts.length-1]);stars=Array.from({length:Math.round(cw*ch/1400)},()=>[Math.random()*cw,Math.random()*ch,Math.random()]);if(RM)cdraw()}
+const node=i=>[NP[i][0]*cw,NP[i][1]*ch];
+function cdraw(){
+  ct+=.006;cx.clearRect(0,0,cw,ch);
+  for(const s of stars){cx.fillStyle=`rgba(243,239,228,${.15+.35*Math.abs(Math.sin(ct*2+s[2]*9))*s[2]})`;cx.fillRect(s[0],s[1],1.2,1.2)}
+  cx.strokeStyle='rgba(243,239,228,.38)';cx.lineWidth=1;cx.beginPath();path.forEach((p,i)=>i?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1]));cx.stroke();
+  const L=path.length,h=Math.floor((ct*60)%L);
+  for(let k=0;k<26;k++){const p=path[(h-k+L)%L];cx.fillStyle=`rgba(255,90,42,${(1-k/26)*.9})`;cx.beginPath();cx.arc(p[0],p[1],2.6*(1-k/26)+.4,0,7);cx.fill()}
+  const on=hov>=0?hov:act;cx.font='700 13px Syne, "Zen Kaku Gothic New", sans-serif';cx.textBaseline='middle';
+  for(let i=0;i<NP.length;i++){const[x,y]=node(i),a=i===on;
+    if(a){cx.strokeStyle='rgba(255,90,42,.5)';cx.beginPath();cx.arc(x,y,14+Math.sin(ct*8)*3,0,7);cx.stroke()}
+    cx.fillStyle=a?'#ff5a2a':'#f3efe4';cx.beginPath();cx.arc(x,y,a?6:3.5,0,7);cx.fill();
+    if(a||cw>420){const lb=W[i].n,tw=cx.measureText(lb).width,rt=x+12+tw<cw-4;cx.fillStyle=a?'#ff5a2a':'rgba(243,239,228,.75)';cx.textAlign=rt?'left':'right';cx.fillText(lb,rt?x+12:x-12,y)}}
+}
+new ResizeObserver(csize).observe(cc);loop(cc,cdraw);
+function setOn(i){document.querySelectorAll('.wl details').forEach(d=>d.classList.toggle('on',+d.dataset.i===i));if(RM)cdraw()}
+function pick(e){const r=cc.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let b=-1,bd=900;NP.forEach((_,i)=>{const[nx,ny]=node(i),d=(nx-x)**2+(ny-y)**2;if(d<bd){bd=d;b=i}});return b}
+cc.addEventListener('pointermove',e=>{hov=pick(e);setOn(hov>=0?hov:act)});
+cc.addEventListener('pointerleave',()=>{hov=-1;setOn(act)});
+cc.addEventListener('click',e=>{const i=pick(e);if(i<0)return;const d=$('w'+i);d.open=true;act=i;setOn(i);d.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})});
+wl.addEventListener('pointerover',e=>{const d=e.target.closest('details');if(d){hov=+d.dataset.i;setOn(hov)}});
+wl.addEventListener('pointerleave',()=>{hov=-1;setOn(act)});
+wl.addEventListener('toggle',e=>{if(e.target.open){act=+e.target.dataset.i;setOn(act)}},true);
+
+/* ---------- people: つながる点 ---------- */
+const nc=$('net'),nx=nc.getContext('2d'),nw0=nc.parentElement;
+let N=[],nw=0,nh=0,np={x:-999,y:-999};
+function nsize(){[nw,nh]=fit(nc,2);N=Array.from({length:Math.round(Math.min(140,nw*nh/2600))},()=>({x:Math.random()*nw,y:Math.random()*nh,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,r:1.5+Math.random()*2.5}));if(RM)ndraw()}
+function ndraw(){
+  nx.clearRect(0,0,nw,nh);const ink=getComputedStyle(document.body).color,D=110;
+  for(const a of N){const dx=np.x-a.x,dy=np.y-a.y,d=Math.hypot(dx,dy);if(d<200&&d>30){a.vx+=dx/d*.02;a.vy+=dy/d*.02}a.vx*=.985;a.vy*=.985;a.x+=a.vx+Math.sin(stt*.01+a.r)*.08;a.y+=a.vy;
+    if(a.x<0||a.x>nw)a.vx*=-1;if(a.y<0||a.y>nh)a.vy*=-1;a.x=Math.max(0,Math.min(nw,a.x));a.y=Math.max(0,Math.min(nh,a.y))}
+  nx.strokeStyle=ink;nx.lineWidth=.7;
+  for(let i=0;i<N.length;i++)for(let j=i+1;j<N.length;j++){const a=N[i],b=N[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<D){nx.globalAlpha=(1-d/D)*.35;nx.beginPath();nx.moveTo(a.x,a.y);nx.lineTo(b.x,b.y);nx.stroke()}}
+  nx.strokeStyle='#ff5a2a';nx.lineWidth=1;
+  for(const a of N){const d=Math.hypot(a.x-np.x,a.y-np.y);if(d<180){nx.globalAlpha=(1-d/180)*.9;nx.beginPath();nx.moveTo(a.x,a.y);nx.lineTo(np.x,np.y);nx.stroke()}}
+  nx.globalAlpha=1;for(const a of N){const near=Math.hypot(a.x-np.x,a.y-np.y)<180;nx.fillStyle=near?'#ff5a2a':ink;nx.beginPath();nx.arc(a.x,a.y,a.r,0,7);nx.fill()}
+  if(np.x>-999){nx.fillStyle='#ff5a2a';nx.beginPath();nx.arc(np.x,np.y,5,0,7);nx.fill()}
+  stt++;
+}
+new ResizeObserver(nsize).observe(nc);loop(nw0,ndraw);
+nw0.addEventListener('pointermove',e=>{const r=nc.getBoundingClientRect();np={x:e.clientX-r.left,y:e.clientY-r.top};if(RM)ndraw()});
+nw0.addEventListener('pointerleave',()=>{np={x:-999,y:-999};if(RM)ndraw()});
+}
+</script>
+</body>
+</html>

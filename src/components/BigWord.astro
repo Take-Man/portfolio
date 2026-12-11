@@ -1,0 +1,40 @@
+---
+/**
+ * 帯の背景に置く、縁取りだけの大きな文字。帯ごとのテーマで加工を変える。
+ * - dots：網点で中を塗る（紙の帯）
+ * - signal：色ずれ（画面の帯）
+ * - mincho：明朝の縁取り
+ * 親は position: relative にする。位置は style で渡す。
+ */
+interface Props {
+  text: string;
+  variant?: 'plain' | 'dots' | 'signal' | 'mincho';
+  /** 縁と網点の色 */
+  color?: string;
+  style?: string;
+}
+const { text, variant = 'plain', color = 'currentColor', style = '' } = Astro.props;
+---
+
+<span class:list={['bw', `v-${variant}`]} style={`--bw:${color};${style}`} aria-hidden="true">{text}</span>
+
+<style>
+  .bw {
+    position: absolute;
+    z-index: 0;
+    font: 800 clamp(90px, 17vw, 260px)/1 var(--f-display);
+    letter-spacing: -0.04em;
+    white-space: nowrap;
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--bw);
+    pointer-events: none;
+    user-select: none;
+  }
+  .v-dots {
+    background: radial-gradient(var(--bw) 26%, transparent 30%) 0 0 / 0.05em 0.05em;
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+  .v-signal { text-shadow: -6px 0 rgb(255 70 110 / 0.35), 6px 0 rgb(70 220 255 / 0.35); }
+  .v-mincho { font: 700 clamp(160px, 30vw, 440px)/1 var(--f-mincho); letter-spacing: 0; -webkit-text-stroke-width: 1.2px; }
+</style>

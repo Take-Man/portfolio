@@ -1,0 +1,120 @@
+---
+/**
+ * コラージュの一片の中身。assets/ に画像があればそれを加工して出し、無ければ仮の図を紙片に描く。
+ * 位置・回転・大きさは親が決める。
+ */
+import { Image } from 'astro:assets';
+import type { Piece } from '../types';
+import { findAsset } from '../lib/assets';
+import { placeholderSvg } from '../lib/placeholders';
+
+interface Props {
+  piece: Piece;
+  /** 表示幅の目安（px）。画像の書き出し幅に使う */
+  width?: number;
+  /** 細長い写真などは縦横比を指定する。無ければ画像の比率 */
+  ratio?: string;
+  tape?: boolean;
+  loading?: 'lazy' | 'eager';
+}
+
+const { piece, width = 360, ratio, tape = false, loading = 'lazy' } = Astro.props;
+const found = findAsset(piece.file);
+---
+
+<span
+  class:list={['pc', `t-${piece.treat}`, { ph: !found, tape }]}
+  style={ratio ? `aspect-ratio:${ratio}` : undefined}
+  data-file={found ? undefined : `assets/${piece.file}`}
+>
+  {
+    found ? (
+      found.vector ? (
+        <img src={found.meta.src} alt={piece.alt} width={found.meta.width} height={found.meta.height} loading={loading} decoding="async" />
+      ) : (
+        <Image src={found.meta} alt={piece.alt} widths={[width, width * 2]} sizes={`${width}px`} loading={loading} />
+      )
+    ) : (
+      <span class="ph-art" role="img" aria-label={piece.alt} set:html={placeholderSvg(piece.placeholder)} />
+    )
+  }
+</span>
+
+<style>
+  .pc {
+    position: relative;
+    display: block;
+    width: 100%;
+    line-height: 0;
+  }
+  .pc :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+  /* 切り抜き：白い縁取りと影でステッカーのように */
+  .t-cutout:not(.ph) :global(img) {
+    object-fit: contain;
+    filter: drop-shadow(1.5px 0 0 #fffdf6) drop-shadow(-1.5px 0 0 #fffdf6) drop-shadow(0 1.5px 0 #fffdf6)
+      drop-shadow(0 -1.5px 0 #fffdf6) drop-shadow(0 10px 14px rgb(8 10 40 / 0.28));
+  }
+
+  /* 二色刷り：墨紺から生成りへ。網点を重ねる */
+  .t-duotone:not(.ph) { background: var(--navy); overflow: hidden; }
+  .t-duotone:not(.ph) :global(img) { filter: grayscale(1) contrast(1.15) brightness(1.05); mix-blend-mode: screen; opacity: 0.92; }
+  .t-duotone:not(.ph)::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(rgb(29 42 216 / 0.55) 0.9px, transparent 1.3px) 0 0 / 4px 4px;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+  }
+
+  /* 一色：アイコンや図 */
+  .t-mono:not(.ph) { background: #fffdf6; padding: 12%; }
+  .t-mono:not(.ph) :global(img) { object-fit: contain; filter: grayscale(1) contrast(1.4); mix-blend-mode: multiply; }
+
+  /* そのまま：影だけ */
+  .t-raw:not(.ph) :global(img) { object-fit: contain; filter: drop-shadow(0 10px 14px rgb(8 10 40 / 0.3)); }
+
+  /* 紙：色のまま、生成りの紙に余白を付けて貼る */
+  .t-paper:not(.ph) {
+    background: #fffdf6;
+    padding: 4%;
+    box-shadow: 0 1px 0 rgb(14 18 64 / 0.08), 0 14px 26px -14px rgb(8 10 40 / 0.5);
+  }
+  .t-paper:not(.ph) :global(img) { object-fit: contain; }
+
+  /* 仮の図：紙片に線画。右下に「仮」 */
+  .ph {
+    aspect-ratio: 1;
+    background: #fffdf6;
+    color: var(--navy);
+    box-shadow: 0 1px 0 rgb(14 18 64 / 0.08), 0 12px 24px -12px rgb(8 10 40 / 0.45);
+  }
+  .ph.t-duotone { background: #dfe1fb; }
+  .ph.t-cutout { background: #fff3ec; border-radius: 50% 46% 52% 44% / 48% 54% 46% 52%; }
+  .ph-art { position: absolute; inset: 14%; display: block; }
+  .ph-art :global(svg) { width: 100%; height: 100%; display: block; }
+  .ph::after {
+    content: '仮';
+    position: absolute;
+    right: 7px;
+    bottom: 9px;
+    font: 500 10px/1 var(--f-gothic);
+    letter-spacing: 0.1em;
+    color: rgb(14 18 64 / 0.4);
+  }
+
+  /* マスキングテープ */
+  .tape::before {
+    content: '';
+    position: absolute;
+    z-index: 2;
+    top: -9px;
+    left: 50%;
+    width: 46%;
+    height: 18px;
+    transform: translateX(-50%) rotate(-3deg);
+    background: rgb(255 90 42 / 0.55);
+    mix-blend-mode: multiply;
+  }
+</style>

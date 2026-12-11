@@ -1,0 +1,140 @@
+---
+import { art } from '../data/site';
+import { artItems, instruments } from '../data/art';
+import Piece from './Piece.astro';
+import Kicker from './Kicker.astro';
+import { tornEdge, tornRect } from '../lib/torn';
+
+/** 楽器の置き場所（ボードに対する %）。left, top, 幅, 回転 */
+const SPOTS: [number, number, number, number][] = [
+  [2, 2, 38, -4],
+  [42, -6, 15, 9],
+  [76, 14, 14, -7],
+  [4, 52, 40, 3],
+  [54, 34, 22, -4],
+  [44, 66, 32, 4],
+];
+---
+
+<section data-shards class="band art tear" id="art" style={`--band:var(--deep);--tear:${tornEdge(31)}`}>
+  <div class="wrap">
+    <Kicker no="02" label="Art — Sound" />
+    <header class="head rv">
+      <h2>Art<small>芸術</small></h2>
+      <blockquote class="quote">
+        <p class="q">{art.quote.text.map((l) => <span>{l}</span>)}</p>
+        <p class="o" lang="de">{art.quote.original}</p>
+        <cite>— {art.quote.by}</cite>
+      </blockquote>
+    </header>
+
+    <div class="body">
+      <div class="board rv" aria-label={art.collageLabel} role="group">
+        <span class="big" aria-hidden="true">ART</span>
+        <div class="torn sheet" style={`--c1:${tornRect(33, 1.6)};--c2:${tornRect(34, 1.6, 1.6)}`} aria-hidden="true"></div>
+        <div class="vinyl" aria-hidden="true"></div>
+        <div class="dots halft" aria-hidden="true"></div>
+        {
+          instruments.map((p, i) => {
+            const [l, t, w, r] = SPOTS[i % SPOTS.length];
+            return (
+              <figure class="it" style={`left:${l}%;top:${t}%;width:${w}%;--r:${r}deg`}>
+                <Piece piece={p} width={280} tape={i % 3 === 1} />
+                <figcaption>{p.label}</figcaption>
+              </figure>
+            );
+          })
+        }
+      </div>
+
+      <dl class="items rv">
+        {
+          artItems.map((a) => (
+            <div class="row">
+              <dt>
+                {a.title}
+                <span>{a.sub}</span>
+              </dt>
+              <dd>{a.body}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </div>
+</section>
+
+<style>
+  .art { background: var(--deep); color: var(--onb); }
+  .quote { margin: 0; border-left: 2px solid var(--ver); padding-left: clamp(16px, 2vw, 28px); }
+  .quote .q { margin: 0; font: 700 clamp(24px, 3.2vw, 40px)/1.45 var(--f-mincho); letter-spacing: 0.04em; }
+  .quote .q span { display: block; }
+  .quote .o { margin: 10px 0 0; font: 500 italic 15px/1.6 var(--f-mincho); opacity: 0.7; }
+  .quote cite { display: block; margin-top: 14px; font: 500 12px/1.5 var(--f-mono); letter-spacing: 0.08em; font-style: normal; color: var(--ver); }
+  .head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 5vw, 80px); align-items: end; }
+  .body {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: clamp(32px, 6vw, 96px);
+    align-items: center;
+    margin-top: clamp(40px, 6vw, 88px);
+  }
+  .board { position: relative; aspect-ratio: 5 / 4; }
+  .big {
+    position: absolute;
+    left: -4%;
+    top: -16%;
+    font: 800 clamp(90px, 17vw, 260px)/1 var(--f-display);
+    letter-spacing: -0.04em;
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgb(243 239 228 / 0.28);
+    pointer-events: none;
+  }
+  .sheet { left: 14%; top: 10%; width: 70%; height: 78%; transform: rotate(-3deg); --fill: var(--blue); }
+  /* レコード盤：溝の同心円と朱のラベル */
+  .vinyl {
+    position: absolute;
+    right: -6%;
+    bottom: -8%;
+    width: 46%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle, var(--ver) 0 15%, #0a0b18 15.5% 17%, transparent 17.5%),
+      repeating-radial-gradient(circle, #15172b 0 2px, #0a0b18 2px 4px);
+    box-shadow: 0 24px 40px -20px #000;
+  }
+  .halft { position: absolute; left: -2%; bottom: -4%; width: 30%; aspect-ratio: 1; --ds: 8px; mask: radial-gradient(circle, #000 45%, transparent 70%); opacity: 0.9; }
+  .it {
+    position: absolute;
+    margin: 0;
+    transform: rotate(var(--r));
+    transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.1, 1);
+  }
+  .it:hover { transform: rotate(0deg) scale(1.04); z-index: 3; }
+  .it figcaption {
+    position: absolute;
+    z-index: 3;
+    left: 6%;
+    bottom: 0;
+    transform: translateY(50%) rotate(-2deg);
+    font: 500 11px/1 var(--f-mono);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--navy);
+    background: var(--paper);
+    padding: 5px 8px;
+  }
+  .items { margin: 0; border-top: 1px solid #f3efe433; }
+  .row { padding: 18px 0; border-bottom: 1px solid #f3efe433; display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 16px; }
+  dt { font: 800 19px/1.3 var(--f-display); }
+  dt span { display: block; margin-top: 6px; font: 500 12px/1.4 var(--f-gothic); color: var(--ver); letter-spacing: 0.08em; }
+  dd { margin: 0; font-size: 15px; opacity: 0.86; }
+  @media (max-width: 900px) {
+    .head, .body { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 480px) {
+    .row { grid-template-columns: 1fr; gap: 6px; }
+    .it figcaption { font-size: 10px; }
+  }
+</style>

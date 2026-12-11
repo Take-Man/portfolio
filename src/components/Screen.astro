@@ -1,0 +1,82 @@
+---
+/**
+ * ブラウン管風の画面。中身（canvas や画像）を slot に入れる。
+ * 走査線と周辺減光を重ね、四隅に録画機の表示を出す。重ねたものはポインタを奪わない。
+ */
+interface Props {
+  /** 右上の表示 */
+  ch?: string;
+  /** 左上の表示 */
+  mode?: string;
+  /** 右下に時刻を出す。false なら代わりに note を出す */
+  clock?: boolean;
+  note?: string;
+  size?: 'lg' | 'sm';
+  class?: string;
+  id?: string;
+}
+const { ch = '', mode = '▶ PLAY', clock = true, note = '', size = 'lg', class: cls, id } = Astro.props;
+---
+
+<div class:list={['scr', `s-${size}`, cls]} id={id}>
+  <div class="glass">
+    <slot />
+    <div class="ov" aria-hidden="true"></div>
+    <div class="hud" aria-hidden="true">
+      <span class="tl">{mode}</span>
+      <span class="tr">{ch}</span>
+      <span class="bl">SP</span>
+      {clock ? <span class="br" data-tc>00:00:00:00</span> : <span class="br">{note}</span>}
+    </div>
+  </div>
+</div>
+
+<style>
+  .scr {
+    position: relative;
+    padding: 3.2%;
+    border-radius: 7% / 9%;
+    background: linear-gradient(160deg, #2a2d48, #12142a 55%, #07081a);
+    box-shadow:
+      inset 0 2px 0 rgb(255 255 255 / 0.12),
+      inset 0 -6px 14px rgb(0 0 0 / 0.5),
+      0 30px 60px -28px rgb(6 7 26 / 0.7);
+  }
+  .s-sm { padding: 2.6%; border-radius: 16px; }
+  .glass {
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 5% / 7%;
+    background: var(--blue);
+    isolation: isolate;
+  }
+  .s-sm .glass { border-radius: 10px; background: #0b0d1f; }
+  .ov {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background:
+      repeating-linear-gradient(to bottom, rgb(0 0 0 / 0.16) 0 1px, transparent 1px 3px),
+      radial-gradient(120% 90% at 50% 50%, transparent 55%, rgb(4 5 20 / 0.55));
+    mix-blend-mode: multiply;
+  }
+  .s-sm .ov { background: repeating-linear-gradient(to bottom, rgb(0 0 0 / 0.1) 0 1px, transparent 1px 3px); }
+  .hud {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    font: 500 clamp(11px, 1.15vw, 15px)/1 var(--f-mono);
+    letter-spacing: 0.08em;
+    color: #f3efe4;
+    text-shadow: 1px 0 rgb(255 60 90 / 0.55), -1px 0 rgb(60 200 255 / 0.55);
+  }
+  .s-sm .hud { font-size: 10px; }
+  .hud span { position: absolute; }
+  .tl { left: 4.5%; top: 6%; }
+  .tr { right: 4.5%; top: 6%; }
+  .bl { left: 4.5%; bottom: 6%; }
+  .br { right: 7.5%; bottom: 6%; font-variant-numeric: tabular-nums; }
+</style>

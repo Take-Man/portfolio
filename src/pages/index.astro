@@ -1,0 +1,72 @@
+---
+import '../styles/global.css';
+import { site } from '../data/site';
+import Nav from '../components/Nav.astro';
+import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
+import Art from '../components/Art.astro';
+import Works from '../components/Works.astro';
+import People from '../components/People.astro';
+import Contact from '../components/Contact.astro';
+---
+
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{site.title}</title>
+    <meta name="description" content={site.intro} />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@500&family=Syne:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <Nav />
+    <Hero />
+    <main>
+      <About />
+      <Art />
+      <Works />
+      <People />
+      <Contact />
+    </main>
+    <canvas id="shards" aria-hidden="true"></canvas>
+
+    <script>
+      import { initShards } from '../interactions/shards';
+      initShards(document.getElementById('shards') as HTMLCanvasElement);
+    </script>
+    <script>
+      // 画面に入った要素を浮かび上がらせる
+      const io = new IntersectionObserver(
+        (entries) =>
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add('in');
+              io.unobserve(e.target);
+            }
+          }),
+        { threshold: 0.1 },
+      );
+      document.querySelectorAll('.rv').forEach((el) => io.observe(el));
+
+      // 画面の隅の時刻（読み込みからの経過。時:分:秒:コマ）。動きを減らす設定では止める
+      const tcs = document.querySelectorAll<HTMLElement>('[data-tc]');
+      if (tcs.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const t0 = performance.now();
+        const p = (n: number) => String(n).padStart(2, '0');
+        setInterval(() => {
+          const f = Math.floor(((performance.now() - t0) / 1000) * 30);
+          const s = Math.floor(f / 30);
+          const txt = `${p(Math.floor(s / 3600))}:${p(Math.floor(s / 60) % 60)}:${p(s % 60)}:${p(f % 30)}`;
+          tcs.forEach((el) => (el.textContent = txt));
+        }, 1000 / 15);
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,125 @@
+/* 色と書体（DESIGN.md §4）。夜の版は OS の設定に従う */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f3efe4, #0c0e22);
+  --ink: light-dark(#0e1240, #ece7da);
+  --mute: light-dark(#50557e, #9c9cba);
+  --line: light-dark(#0e124026, #ece7da26);
+  --blue: light-dark(#1d2ad8, #1520a0);
+  --deep: light-dark(#0e1240, #06071a);
+  --onb: #f3efe4;
+  --ver: #ff5a2a;
+  --navy: #0e1240;
+
+  --f-display: Syne, sans-serif;
+  --f-mincho: 'Zen Old Mincho', serif;
+  --f-gothic: 'Zen Kaku Gothic New', system-ui, sans-serif;
+  --f-mono: 'DM Mono', ui-monospace, monospace;
+  --paper: #fffdf6;
+  /* About の帯：群青を薄くした地 */
+  --about: light-dark(#dde0f6, #161c52);
+  --gutter: max(5vw, 16px);
+}
+
+* { box-sizing: border-box; min-width: 0; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.75 var(--f-gothic);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; }
+
+h2 {
+  font: 800 clamp(36px, 6vw, 52px)/1.05 var(--f-display);
+  margin: 0 0 0.5em;
+  text-wrap: balance;
+}
+h2 small {
+  display: block;
+  font: 500 15px/1.6 var(--f-mincho);
+  letter-spacing: 0.2em;
+  margin-top: 10px;
+  opacity: 0.75;
+}
+
+.band { padding: clamp(56px, 8vw, 120px) var(--gutter); }
+.wrap { max-width: 1240px; margin: 0 auto; }
+
+.lead {
+  font: 500 clamp(18px, 1.9vw, 22px)/1.85 var(--f-mincho);
+  margin: 0;
+  max-width: 34em;
+}
+
+/* 紙の地：細かなざらつき（feTurbulence の小さなタイル） */
+.grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .05 0 0 0 0 .07 0 0 0 0 .25 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* 帯の上端を破る。--tear に tornEdge() の polygon、--band に帯の色 */
+.tear { position: relative; }
+.tear::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  top: -34px;
+  height: 36px;
+  background: var(--band);
+  clip-path: var(--tear);
+  pointer-events: none;
+}
+
+/* 帯の頭の細い行：番号、名前、線、時刻 */
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 clamp(20px, 3vw, 36px);
+  font: 500 12px/1 var(--f-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.kicker .ln { flex: 1; height: 1px; background: currentColor; opacity: 0.35; }
+.kicker .rec::before { content: '●'; color: var(--ver); margin-right: 6px; }
+
+/* 網点 */
+.dots {
+  background: radial-gradient(var(--dot, var(--ver)) 30%, transparent 33%) 0 0 / var(--ds, 9px) var(--ds, 9px);
+}
+
+/* 破いた紙片。白い芯（--c1）の上に色の紙（--c2）を重ねる */
+.torn { position: absolute; background: var(--paper); clip-path: var(--c1); }
+.torn::before { content: ''; position: absolute; inset: 0; background: var(--fill, var(--blue)); clip-path: var(--c2); }
+
+/* 画面に入ったら浮かび上がる。JS が無いときは最初から見せる */
+.js .rv {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+.js .rv.in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+  .js .rv { opacity: 1; transform: none; }
+}
+
+/* 背景のガラス片（src/interactions/shards.ts）。帯の地の上、帯の中身の下に描く */
+#shards { position: fixed; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none; }
+[data-shards] > :not(.bw) { position: relative; z-index: 1; }
+/* 帯ごとの破片の色。--sh3 は光を受けた辺にも使う */
+#top, #about, #people { --sh1: var(--ink); --sh2: var(--blue); --sh3: var(--ver); }
+#about { --sh2: var(--ver); --sh3: var(--blue); }
+#art { --sh1: #f3efe4; --sh2: #7d88ff; --sh3: #ffffff; }
+#works { --sh1: #f3efe4; --sh2: var(--ver); --sh3: #ffffff; }
+#contact { --sh1: var(--navy); --sh2: #f3efe4; --sh3: #ffffff; }
