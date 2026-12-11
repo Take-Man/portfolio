@@ -1,6 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- T（群青）を上に、U（朱）を下に。T の縦棒が U の器に差し込まれる -->
-  <rect width="64" height="64" rx="14" fill="#f3efe4"/>
+  <!-- 生成りのホームベース型に、群青の T と朱の U を上下に組む（T の縦棒が U の器に差し込まれる）。
+       下の角は鈍角にして、斜めの二辺を U の丸みに沿わせる -->
+  <polygon points="6,4 58,4 58,53.7 32,63.5 6,53.7" fill="#f3efe4"/>
   <path d="M17 27v13a15 15 0 0 0 30 0V27" fill="none" stroke="#ff5a2a" stroke-width="8"/>
   <rect x="12" y="10" width="40" height="8" fill="#1d2ad8"/>
   <rect x="28" y="10" width="8" height="34" fill="#1d2ad8"/>
