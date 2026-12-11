@@ -65,18 +65,23 @@ export function layoutWords(face: FaceGrid, words: Record<Region, string[]>): { 
       let misses = 0;
       while (done < count && misses < 40) {
         const text = list[next[region] % list.length];
-        const w = widthOf(text, size);
-        const h = size * 0.82;
-        let ok = false;
-        for (let k = 0; k < 500 && !ok; k++) {
-          const x = r() * (W - w);
-          const y = r() * (H - h);
-          if (fits(x, y, w, h, region)) {
-            boxes.push([x, y, w, h]);
-            placed.push({ text, region, x, y: y + h * 0.86, size });
-            ok = true;
+        const tryAt = (sz: number, tries: number) => {
+          const w = widthOf(text, sz);
+          const h = sz * 0.82;
+          for (let k = 0; k < tries; k++) {
+            const x = r() * (W - w);
+            const y = r() * (H - h);
+            if (fits(x, y, w, h, region)) {
+              boxes.push([x, y, w, h]);
+              placed.push({ text, region, x, y: y + h * 0.86, size: sz });
+              return true;
+            }
           }
-        }
+          return false;
+        };
+        // 入らなかった語は、一番小さい字でもう一度だけ探す（長い語が一度も出ないのを防ぐ）
+        const smallest = TIERS[TIERS.length - 1][0];
+        const ok = tryAt(size, 500) || (size > smallest && tryAt(smallest, 500));
         next[region]++;
         if (ok) done++;
         else misses++;

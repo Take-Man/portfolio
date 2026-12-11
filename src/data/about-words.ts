@@ -4,6 +4,8 @@
  *
  * Works・Art・People・スキルから選んだもの。単語はこのあと本人と足していく。
  * 対人の「心理学」「マジック」「占い」「プレゼン」は本人の指定（2026-12-12）。
+ * 本人の挙げた語から足したもの（2026-12-12）：芸術に文学・映画・哲学・スノーボード、開発にゲームデザイン・ルービックキューブ、
+ * 対人に人心掌握・行動学・認知科学・脳科学。
  */
 export type Region = 'art' | 'dev' | 'people';
 
@@ -22,6 +24,9 @@ export const aboutWords: Record<Region, string[]> = {
     'TouchDesigner',
     'DTM',
     'バンド',
+    '文学',
+    '映画',
+    '哲学',
     'GLSL',
     'p5.js',
     '空間音響',
@@ -31,6 +36,7 @@ export const aboutWords: Record<Region, string[]> = {
     'Creative Coding',
     '照明',
     '音響',
+    'スノーボード',
   ],
   dev: [
     'Python',
@@ -42,6 +48,8 @@ export const aboutWords: Record<Region, string[]> = {
     'Rust',
     'Cloudflare',
     'Unity',
+    'ゲームデザイン',
+    'ルービックキューブ',
     'Arduino',
     'PyTorch',
     'LangChain',
@@ -70,6 +78,10 @@ export const aboutWords: Record<Region, string[]> = {
     'プレゼン',
     'マジック',
     '占い',
+    '人心掌握',
+    '行動学',
+    '認知科学',
+    '脳科学',
     '指導',
     'メンター',
     '集団授業',
