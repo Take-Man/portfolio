@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import Analytics from '@vercel/analytics/astro';
 import { site } from '../data/site';
 import Nav from '../components/Nav.astro';
 import Hero from '../components/Hero.astro';
@@ -71,5 +72,7 @@ import Contact from '../components/Contact.astro';
         }, 1000 / 15);
       }
     </script>
+    <!-- アクセス解析（Vercel Web Analytics。Cookie は使わない） -->
+    <Analytics />
   </body>
 </html>
